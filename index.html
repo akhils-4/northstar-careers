@@ -1,0 +1,2398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#081a20" />
+    <title>AI Engineer Application Portal</title>
+    <style>
+      :root {
+        --bg: #07171d;
+        --panel: #0d252b;
+        --line: rgba(206, 232, 220, 0.13);
+        --cream: #f4dfaa;
+        --mint: #b8dfcf;
+        --muted: #9bb4ad;
+        --ink: #eaf2ed;
+        --gold: #e8c778;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: radial-gradient(
+          ellipse at 50% -10%,
+          #21433d 0%,
+          #102b30 34%,
+          var(--bg) 76%
+        );
+        background-size: 140% 140%;
+        animation: aurora 16s ease-in-out infinite alternate;
+        color: var(--ink);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      @keyframes aurora {
+        to {
+          background-position: 100% 70%;
+        }
+      }
+      .snow {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .flake {
+        position: absolute;
+        top: -24px;
+        color: #d8eee5;
+        opacity: 0.48;
+        animation: fall linear infinite;
+        text-shadow: 0 0 12px #fff6;
+      }
+      @keyframes fall {
+        to {
+          transform: translate3d(18px, 110vh, 0);
+        }
+      }
+      main {
+        width: min(100%, 440px);
+        position: relative;
+        z-index: 1;
+      }
+      .panel {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(28px, 7vw, 48px) clamp(22px, 6vw, 42px);
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: linear-gradient(
+          155deg,
+          rgba(15, 43, 47, 0.96),
+          rgba(6, 23, 29, 0.97)
+        );
+        box-shadow:
+          0 28px 90px #0006,
+          inset 0 1px #ffffff0b;
+      }
+      .panel:before {
+        content: "";
+        position: absolute;
+        inset: 0 18% auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #d8c58a88, transparent);
+      }
+      .panel:after {
+        content: "";
+        position: absolute;
+        top: -90px;
+        left: -45%;
+        width: 45%;
+        height: 220%;
+        transform: rotate(22deg);
+        background: linear-gradient(90deg, transparent, #ffffff08, transparent);
+        animation: glide 9s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes glide {
+        0%,
+        35% {
+          left: -55%;
+        }
+        75%,
+        100% {
+          left: 125%;
+        }
+      }
+      .eyebrow {
+        font:
+          700 0.7rem/1.4 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--mint);
+      }
+      h1 {
+        font:
+          500 clamp(2.25rem, 9vw, 3.2rem)/1.08 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.035em;
+        color: var(--cream);
+        margin: 20px 0 14px;
+      }
+      .sub {
+        max-width: 340px;
+        margin: 0 auto 28px;
+        color: #b8cbc4;
+        font-size: 0.98rem;
+        line-height: 1.7;
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid #f3d99455;
+        border-radius: 999px;
+        padding: 14px 23px;
+        background: linear-gradient(135deg, #f4dfaa, #d9b96c);
+        color: #182820;
+        font-weight: 750;
+        font-size: 0.95rem;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow: 0 8px 26px #d9b96c22;
+        transition:
+          transform 0.2s,
+          filter 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+      }
+      .btn:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
+      }
+      .hint {
+        margin-top: 16px;
+        color: #78958d;
+        font:
+          0.7rem ui-monospace,
+          monospace;
+        letter-spacing: 0.04em;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .sparkles {
+        margin-top: 13px;
+        color: #d9c47d;
+        letter-spacing: 0.25em;
+        opacity: 0.7;
+        animation: drift 5s ease-in-out infinite alternate;
+      }
+      @keyframes drift {
+        to {
+          transform: translateX(12px);
+          opacity: 1;
+        }
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 12px;
+        border: 1px solid #a8d9c02a;
+        border-radius: 999px;
+        background: #a8d9c00c;
+        color: #b8dfcf;
+        font:
+          700 0.66rem ui-monospace,
+          monospace;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #9be0b9;
+        box-shadow: 0 0 12px #9be0b9;
+      }
+      .greeting {
+        font:
+          500 clamp(2.8rem, 11vw, 4.2rem)/0.98 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.045em;
+        color: var(--cream);
+        margin: 24px 0 18px;
+        animation: rise 0.8s both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .tree {
+        position: relative;
+        font-size: 4.4rem;
+        line-height: 1.15;
+        margin: 0 auto 22px;
+        width: max-content;
+        filter: drop-shadow(0 8px 18px #d7c77b22);
+        animation: sway 4s ease-in-out infinite;
+        transform-origin: 50% 85%;
+      }
+      .tree:after {
+        content: "✦";
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        font-size: 1.05rem;
+        color: #ffe27a;
+        text-shadow: 0 0 14px #ffe27a;
+        animation: twinkle 1.5s ease-in-out infinite alternate;
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(-2deg) translateY(0);
+        }
+        50% {
+          transform: rotate(2deg) translateY(-7px);
+        }
+      }
+      @keyframes twinkle {
+        from {
+          opacity: 0.55;
+          transform: translateX(-50%) scale(0.75);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) scale(1.25);
+        }
+      }
+      .choco-wrap {
+        margin: 24px auto 0;
+        max-width: 330px;
+        text-align: center;
+      }
+      .choco-label {
+        margin: 0 0 10px;
+        color: #a9c7bb;
+        font:
+          0.66rem ui-monospace,
+          monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .choco {
+        position: relative;
+        width: 190px;
+        height: 86px;
+        margin: 0 auto;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        display: block;
+        touch-action: manipulation;
+      }
+      .choco-bar {
+        position: absolute;
+        inset: 12px 22px;
+        border: 3px solid #d7a85f;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #6a321f, #3a180f 55%, #7b4026);
+        box-shadow: 0 9px 20px #0005;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        padding: 7px;
+        overflow: hidden;
+      }
+      .choco-bar span {
+        border: 1px solid #d79c5c88;
+        border-radius: 5px;
+        background: linear-gradient(145deg, #8b4b2d, #4a2116);
+        box-shadow:
+          inset 2px 2px 4px #e6b77a33,
+          inset -2px -2px 4px #1b0b08;
+      }
+      .wrapper {
+        position: absolute;
+        inset: 4px 8px;
+        display: flex;
+        pointer-events: none;
+        filter: drop-shadow(0 4px 5px #0005);
+      }
+      .wrap-half {
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(135deg, #f6d88e, #c58b3d 48%, #f8e2a8);
+        border: 1px solid #f8e2ad;
+        border-radius: 10px;
+        transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+        position: relative;
+      }
+      .wrap-half:after {
+        content: "✦";
+        position: absolute;
+        top: 50%;
+        color: #8b5b24;
+        font-size: 1rem;
+        opacity: 0.7;
+      }
+      .wrap-half:first-child {
+        transform-origin: left center;
+        border-right: 1px dashed #9b692e;
+      }
+      .wrap-half:first-child:after {
+        right: 18%;
+      }
+      .wrap-half:last-child {
+        transform-origin: right center;
+        border-left: 1px dashed #9b692e;
+      }
+      .wrap-half:last-child:after {
+        left: 18%;
+      }
+      .choco.open .wrap-half:first-child {
+        transform: translateX(-105%) rotate(-12deg);
+      }
+      .choco.open .wrap-half:last-child {
+        transform: translateX(105%) rotate(12deg);
+      }
+      .choco:focus-visible {
+        outline: 3px solid #f4dfaa;
+        outline-offset: 7px;
+        border-radius: 12px;
+      }
+      .quote {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(8px);
+        transition:
+          max-height 0.7s ease,
+          opacity 0.6s ease 0.18s,
+          transform 0.6s ease 0.18s;
+        color: var(--cream);
+        font:
+          italic 1.12rem/1.55 Georgia,
+          serif;
+        margin: 0 auto;
+        max-width: 290px;
+      }
+      .quote.show {
+        max-height: 130px;
+        opacity: 1;
+        transform: translateY(0);
+        margin-top: 13px;
+      }
+      .quote small {
+        display: block;
+        margin-top: 8px;
+        color: #9ab7aa;
+        font:
+          0.62rem ui-monospace,
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      @media (max-width: 600px) {
+        .choco-wrap {
+          margin-top: 20px;
+        }
+        .choco {
+          width: 176px;
+          height: 78px;
+        }
+        .quote {
+          font-size: 1.03rem;
+        }
+      }
+      /* A proper foil chocolate wrapper: crimped edges, metallic folds and a centre seal. */
+      .choco {
+        width: 230px;
+        height: 112px;
+        margin: 0 auto;
+        filter: drop-shadow(0 12px 13px #0007);
+      }
+      .choco-bar {
+        inset: 18px 29px;
+        border: 3px solid #4a2115;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #71351f, #35140e 58%, #87482b);
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 5px;
+        padding: 8px;
+        box-shadow:
+          0 8px 18px #0008,
+          inset 0 2px 5px #e7b77a33;
+      }
+      .choco-bar span {
+        border: 1px solid #d6a06a99;
+        border-radius: 5px;
+        background: linear-gradient(
+          145deg,
+          #a45e38 0%,
+          #71351f 48%,
+          #4b2116 100%
+        );
+        box-shadow:
+          inset 2px 2px 5px #f1c28a44,
+          inset -2px -3px 5px #210b07;
+        position: relative;
+      }
+      .choco-bar span:after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 1px solid #e3b47b38;
+        border-radius: 3px;
+      }
+      .wrapper {
+        inset: 5px 1px;
+        filter: drop-shadow(0 5px 5px #0007);
+      }
+      .wrap-half {
+        height: 100%;
+        width: 50%;
+        border: 0;
+        border-radius: 0;
+        background: repeating-linear-gradient(
+          102deg,
+          #f8e6b0 0 5px,
+          #e5bd70 6px 9px,
+          #c88c3e 10px 12px,
+          #f4d995 13px 17px
+        );
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.9s cubic-bezier(0.18, 0.78, 0.2, 1);
+      }
+      .wrap-half:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          115deg,
+          #fff8 0%,
+          transparent 22%,
+          #8d581b22 48%,
+          #fff6 65%,
+          transparent 82%
+        );
+        opacity: 0.9;
+      }
+      .wrap-half:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 12px;
+        background: repeating-linear-gradient(
+          180deg,
+          #9b682c66 0 2px,
+          #ffe8ad99 2px 4px
+        );
+        font-size: 0;
+        opacity: 0.75;
+      }
+      .wrap-half:first-child {
+        clip-path: polygon(
+          0 8%,
+          4% 4%,
+          1% 0,
+          10% 3%,
+          14% 0,
+          19% 3%,
+          24% 0,
+          29% 3%,
+          34% 0,
+          39% 3%,
+          44% 0,
+          49% 3%,
+          54% 0,
+          59% 3%,
+          64% 0,
+          69% 3%,
+          74% 0,
+          79% 3%,
+          84% 0,
+          89% 3%,
+          94% 0,
+          100% 5%,
+          100% 95%,
+          94% 100%,
+          89% 97%,
+          84% 100%,
+          79% 97%,
+          74% 100%,
+          69% 97%,
+          64% 100%,
+          59% 97%,
+          54% 100%,
+          49% 97%,
+          44% 100%,
+          39% 97%,
+          34% 100%,
+          29% 97%,
+          24% 100%,
+          19% 97%,
+          14% 100%,
+          10% 97%,
+          1% 100%,
+          4% 96%,
+          0 92%
+        );
+        transform-origin: left center;
+        border-right: 1px dashed #95601f;
+      }
+      .wrap-half:last-child {
+        clip-path: polygon(
+          0 5%,
+          6% 0,
+          11% 3%,
+          16% 0,
+          21% 3%,
+          26% 0,
+          31% 3%,
+          36% 0,
+          41% 3%,
+          46% 0,
+          51% 3%,
+          56% 0,
+          61% 3%,
+          66% 0,
+          71% 3%,
+          76% 0,
+          81% 3%,
+          86% 0,
+          90% 3%,
+          96% 0,
+          99% 4%,
+          100% 8%,
+          100% 92%,
+          96% 100%,
+          90% 97%,
+          86% 100%,
+          81% 97%,
+          76% 100%,
+          71% 97%,
+          66% 100%,
+          61% 97%,
+          56% 100%,
+          51% 97%,
+          46% 100%,
+          41% 97%,
+          36% 100%,
+          31% 97%,
+          26% 100%,
+          21% 97%,
+          16% 100%,
+          11% 97%,
+          6% 100%,
+          0 95%
+        );
+        transform-origin: right center;
+        border-left: 1px dashed #95601f;
+      }
+      .wrap-half:first-child:after {
+        right: 8px;
+      }
+      .wrap-half:last-child:after {
+        left: 8px;
+      }
+      .wrapper:after {
+        content: "CHOCO  •  NO. 25";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        padding: 7px 9px;
+        border: 1px solid #a87532;
+        border-radius: 4px;
+        background: linear-gradient(135deg, #fff0bd, #d8a34f);
+        color: #70451e;
+        font:
+          800 8px/1 ui-monospace,
+          monospace;
+        letter-spacing: 0.09em;
+        white-space: nowrap;
+        box-shadow: 0 2px 5px #70451e55;
+        transition: opacity 0.25s;
+      }
+      .choco.open .wrapper:after {
+        opacity: 0;
+      }
+      .choco.open .wrap-half:first-child {
+        transform: translateX(-108%) rotate(-15deg);
+      }
+      .choco.open .wrap-half:last-child {
+        transform: translateX(108%) rotate(15deg);
+      }
+      @media (max-width: 600px) {
+        .choco {
+          width: 218px;
+          height: 106px;
+        }
+        .choco-bar {
+          inset: 17px 27px;
+        }
+      }
+      .terminal {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+        padding: 16px 17px;
+        text-align: left;
+        border: 1px solid #b7e1ce16;
+        border-radius: 16px;
+        background: #041116;
+        color: #b8dfcf;
+        font:
+          clamp(0.72rem, 3.2vw, 0.84rem)/1.85 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        box-shadow: inset 0 1px 12px #0005;
+        overflow-wrap: anywhere;
+      }
+      .terminal-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 12px;
+        padding-bottom: 11px;
+        border-bottom: 1px solid #ffffff12;
+      }
+      .terminal-head i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #54766b;
+      }
+      .terminal-head span {
+        margin-left: 7px;
+        color: #78958d;
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+      }
+      .prompt {
+        color: var(--gold);
+      }
+      .output {
+        color: #f1d995;
+        margin-top: 12px;
+      }
+      .message {
+        margin: 22px 0 0;
+        color: #c8d8d1;
+        font-size: 0.96rem;
+        line-height: 1.65;
+        animation: rise 0.9s 0.25s both;
+      }
+      .terminal {
+        animation: rise 0.9s 0.12s both;
+      }
+      .signature {
+        margin-top: 22px;
+        color: #77958b;
+        font:
+          0.68rem ui-monospace,
+          monospace;
+        letter-spacing: 0.06em;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: max(12px, env(safe-area-inset-top))
+            max(12px, env(safe-area-inset-right))
+            max(16px, env(safe-area-inset-bottom))
+            max(12px, env(safe-area-inset-left));
+          place-items: center;
+        }
+        main {
+          width: 100%;
+          max-width: 420px;
+        }
+        .panel {
+          padding: clamp(23px, 6.5vh, 34px) clamp(17px, 5vw, 24px);
+          border-radius: 24px;
+        }
+        .eyebrow {
+          font-size: 0.62rem;
+          letter-spacing: 0.12em;
+        }
+        h1 {
+          font-size: clamp(2.05rem, 10vw, 2.8rem);
+          margin: 17px 0 12px;
+        }
+        .sub {
+          font-size: 0.9rem;
+          line-height: 1.55;
+          margin-bottom: 22px;
+          max-width: 290px;
+        }
+        .btn {
+          min-height: 48px;
+          padding: 13px 19px;
+          font-size: 0.88rem;
+          max-width: 100%;
+        }
+        .hint {
+          font-size: 0.62rem;
+          margin-top: 13px;
+        }
+        .status {
+          font-size: 0.58rem;
+          padding: 7px 10px;
+          letter-spacing: 0.08em;
+        }
+        .greeting {
+          font-size: clamp(2.7rem, 13vw, 3.55rem);
+          margin: 18px 0 13px;
+        }
+        .tree {
+          font-size: 3.65rem;
+          margin-bottom: 17px;
+        }
+        .terminal {
+          max-width: 100%;
+          padding: 14px 13px;
+          border-radius: 14px;
+          font-size: clamp(0.68rem, 3.15vw, 0.78rem);
+          line-height: 1.8;
+        }
+        .terminal-head {
+          margin-bottom: 9px;
+          padding-bottom: 9px;
+        }
+        .terminal-head span {
+          font-size: 0.58rem;
+        }
+        .message {
+          font-size: 0.88rem;
+          line-height: 1.5;
+          margin-top: 17px;
+        }
+        .signature {
+          font-size: 0.58rem;
+          margin-top: 17px;
+          letter-spacing: 0.04em;
+        }
+      }
+      @media (max-width: 360px) {
+        .panel {
+          padding: 22px 14px;
+        }
+        .greeting {
+          font-size: 2.55rem;
+        }
+        .terminal {
+          font-size: 0.66rem;
+          padding: 12px 10px;
+        }
+        .status {
+          font-size: 0.54rem;
+        }
+      }
+      @media (max-height: 700px) and (max-width: 600px) {
+        body {
+          place-items: start center;
+        }
+        .panel {
+          padding-top: 20px;
+          padding-bottom: 20px;
+        }
+        .tree {
+          font-size: 3.1rem;
+          margin-bottom: 12px;
+        }
+        .greeting {
+          margin: 14px 0 10px;
+        }
+        .message {
+          margin-top: 13px;
+        }
+      }
+
+      /* Refined confectionery-style foil wrapper: sculpted folds, crimped ends and a paper belly band. */
+      .choco {
+        width: min(100%, 270px);
+        height: 132px;
+        margin: 2px auto 0;
+        filter: drop-shadow(0 14px 12px #0008);
+      }
+      .choco-bar {
+        inset: 25px 42px;
+        border: 2px solid #2b100b;
+        border-radius: 9px;
+        background: linear-gradient(145deg, #542315, #2a100b 58%, #6d321d);
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 5px;
+        padding: 8px;
+        box-shadow:
+          0 10px 20px #0009,
+          inset 0 2px 5px #e9b77b33;
+      }
+      .choco-bar span {
+        border: 1px solid #c48752;
+        border-radius: 5px;
+        background: linear-gradient(
+          145deg,
+          #a45b36 0%,
+          #71351f 44%,
+          #3b170f 100%
+        );
+        box-shadow:
+          inset 2px 2px 5px #f3c48c55,
+          inset -3px -3px 5px #210a06;
+        position: relative;
+      }
+      .choco-bar span:after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 1px solid #f0c38b45;
+        border-radius: 3px;
+      }
+      .wrapper {
+        position: absolute;
+        inset: 8px 2px;
+        display: flex;
+        filter: drop-shadow(0 7px 5px #0008);
+        overflow: visible;
+      }
+      .wrap-half {
+        height: 100%;
+        width: 50%;
+        position: relative;
+        overflow: hidden;
+        border: 0;
+        border-radius: 3px;
+        background: linear-gradient(
+          112deg,
+          #a96c2c 0%,
+          #f7e6ad 12%,
+          #d6a14e 25%,
+          #fff0bf 38%,
+          #bd7c31 52%,
+          #f7dfa0 67%,
+          #c58a3c 82%,
+          #f8e9b7 100%
+        );
+        transition: transform 1s cubic-bezier(0.16, 0.78, 0.18, 1);
+        box-shadow:
+          inset 0 2px 3px #fff9,
+          inset 0 -4px 7px #77451666;
+      }
+      .wrap-half:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          repeating-linear-gradient(
+            104deg,
+            transparent 0 7px,
+            #fff5 8px 9px,
+            transparent 10px 17px
+          ),
+          linear-gradient(
+            90deg,
+            #70411633,
+            transparent 18%,
+            #fff7 47%,
+            transparent 72%,
+            #75461933
+          );
+        opacity: 0.85;
+      }
+      .wrap-half:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 23px;
+        background: repeating-linear-gradient(
+          180deg,
+          #9c642b 0 2px,
+          #f9e8b3 2px 4px,
+          #c28a3c 4px 6px
+        );
+        filter: drop-shadow(0 0 2px #70471966);
+      }
+      .wrap-half:first-child {
+        transform-origin: left center;
+        clip-path: polygon(
+          0 8%,
+          4% 4%,
+          2% 0,
+          9% 3%,
+          13% 0,
+          18% 3%,
+          22% 0,
+          27% 3%,
+          31% 0,
+          36% 3%,
+          40% 0,
+          45% 3%,
+          49% 0,
+          54% 3%,
+          58% 0,
+          63% 3%,
+          67% 0,
+          72% 3%,
+          76% 0,
+          81% 3%,
+          85% 0,
+          90% 3%,
+          94% 0,
+          98% 4%,
+          100% 8%,
+          100% 92%,
+          96% 96%,
+          98% 100%,
+          91% 97%,
+          87% 100%,
+          82% 97%,
+          78% 100%,
+          73% 97%,
+          69% 100%,
+          64% 97%,
+          60% 100%,
+          55% 97%,
+          51% 100%,
+          46% 97%,
+          42% 100%,
+          37% 97%,
+          33% 100%,
+          28% 97%,
+          24% 100%,
+          19% 97%,
+          15% 100%,
+          10% 97%,
+          6% 100%,
+          2% 96%,
+          0 92%
+        );
+      }
+      .wrap-half:last-child {
+        transform-origin: right center;
+        clip-path: polygon(
+          0 8%,
+          2% 4%,
+          6% 0,
+          10% 3%,
+          15% 0,
+          19% 3%,
+          24% 0,
+          28% 3%,
+          33% 0,
+          37% 3%,
+          42% 0,
+          46% 3%,
+          51% 0,
+          55% 3%,
+          60% 0,
+          64% 3%,
+          69% 0,
+          73% 3%,
+          78% 0,
+          82% 3%,
+          87% 0,
+          91% 3%,
+          96% 0,
+          100% 8%,
+          100% 92%,
+          98% 96%,
+          94% 100%,
+          90% 97%,
+          85% 100%,
+          81% 97%,
+          76% 100%,
+          72% 97%,
+          67% 100%,
+          63% 97%,
+          58% 100%,
+          54% 97%,
+          49% 100%,
+          45% 97%,
+          40% 100%,
+          36% 97%,
+          31% 100%,
+          27% 97%,
+          22% 100%,
+          18% 97%,
+          13% 100%,
+          9% 97%,
+          2% 100%,
+          4% 96%,
+          0 92%
+        );
+      }
+      .wrap-half:first-child:after {
+        right: 7px;
+      }
+      .wrap-half:last-child:after {
+        left: 7px;
+      }
+      .wrapper:after {
+        content: "A LITTLE MYSTERY";
+        position: absolute;
+        z-index: 3;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        padding: 9px 12px;
+        border: 1px solid #a87332;
+        border-radius: 3px;
+        background: linear-gradient(135deg, #fff0bd, #d4a04c 48%, #f8e5aa);
+        box-shadow:
+          0 3px 8px #57320f88,
+          inset 0 1px #fff9;
+        color: #684019;
+        font:
+          800 7px/1 ui-monospace,
+          monospace;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        text-shadow: 0 1px #fff8;
+        transition:
+          opacity 0.22s,
+          transform 0.35s;
+      }
+      .choco.open .wrapper:after {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.75);
+      }
+      .choco.open .wrap-half:first-child {
+        transform: translateX(-112%) rotate(-17deg) scale(0.94);
+      }
+      .choco.open .wrap-half:last-child {
+        transform: translateX(112%) rotate(17deg) scale(0.94);
+      }
+      @media (max-width: 600px) {
+        .choco {
+          width: 250px;
+          height: 124px;
+        }
+        .choco-bar {
+          inset: 24px 39px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      /* Tear-open foil: the two halves crumple and peel away from a jagged centre seam. */
+      .wrapper {
+        inset: 5px 1px;
+        perspective: 700px;
+        filter: drop-shadow(0 8px 6px #0008);
+      }
+      .wrap-half {
+        background: linear-gradient(
+          115deg,
+          #9a5b20 0%,
+          #f8e8b5 10%,
+          #d49a43 22%,
+          #fff1c5 34%,
+          #b8782d 49%,
+          #f6dda0 63%,
+          #a96a27 78%,
+          #f8e9b8 91%,
+          #9c5e23 100%
+        );
+        box-shadow:
+          inset 0 3px 5px #fff9,
+          inset 0 -6px 10px #65390f88;
+        transition:
+          transform 1.05s cubic-bezier(0.2, 0.75, 0.15, 1),
+          opacity 0.85s ease,
+          filter 0.85s ease;
+      }
+      .wrap-half:before {
+        background:
+          repeating-linear-gradient(
+            102deg,
+            transparent 0 5px,
+            #fff7 6px 7px,
+            transparent 8px 13px
+          ),
+          linear-gradient(
+            125deg,
+            #fff9,
+            transparent 28%,
+            #75431333 52%,
+            #fff8 69%,
+            transparent 85%
+          );
+      }
+      /* Jagged inner edges make the foil look ripped, not like two doors. */
+      .wrap-half:first-child {
+        clip-path: polygon(
+          0 7%,
+          5% 2%,
+          10% 6%,
+          15% 1%,
+          20% 5%,
+          25% 2%,
+          30% 7%,
+          35% 1%,
+          40% 5%,
+          45% 2%,
+          50% 8%,
+          55% 3%,
+          60% 10%,
+          65% 4%,
+          70% 12%,
+          75% 5%,
+          80% 13%,
+          85% 6%,
+          90% 12%,
+          95% 5%,
+          100% 14%,
+          97% 22%,
+          100% 30%,
+          96% 38%,
+          100% 46%,
+          95% 54%,
+          100% 62%,
+          96% 70%,
+          100% 78%,
+          95% 86%,
+          100% 94%,
+          94% 99%,
+          89% 95%,
+          84% 100%,
+          79% 94%,
+          74% 99%,
+          69% 93%,
+          64% 100%,
+          59% 94%,
+          54% 99%,
+          49% 93%,
+          44% 99%,
+          39% 94%,
+          34% 100%,
+          29% 94%,
+          24% 99%,
+          19% 93%,
+          14% 99%,
+          9% 94%,
+          4% 99%,
+          0 92%
+        );
+      }
+      .wrap-half:last-child {
+        clip-path: polygon(
+          0 14%,
+          5% 5%,
+          10% 12%,
+          15% 6%,
+          20% 13%,
+          25% 5%,
+          30% 12%,
+          35% 4%,
+          40% 10%,
+          45% 3%,
+          50% 8%,
+          55% 2%,
+          60% 5%,
+          65% 1%,
+          70% 7%,
+          75% 2%,
+          80% 6%,
+          85% 1%,
+          90% 6%,
+          95% 2%,
+          100% 7%,
+          100% 92%,
+          96% 99%,
+          91% 94%,
+          86% 100%,
+          81% 94%,
+          76% 99%,
+          71% 93%,
+          66% 100%,
+          61% 94%,
+          56% 99%,
+          51% 93%,
+          46% 99%,
+          41% 94%,
+          36% 100%,
+          31% 94%,
+          26% 99%,
+          21% 93%,
+          16% 99%,
+          11% 94%,
+          6% 99%,
+          0 94%,
+          4% 86%,
+          0 78%,
+          4% 70%,
+          0 62%,
+          5% 54%,
+          0 46%,
+          4% 38%,
+          0 30%,
+          4% 22%
+        );
+      }
+      .choco.open .wrap-half:first-child {
+        transform: translate(-118%, -9px) rotate(-24deg) rotateY(24deg)
+          scale(0.82, 0.9);
+        filter: brightness(0.88);
+      }
+      .choco.open .wrap-half:last-child {
+        transform: translate(118%, -7px) rotate(24deg) rotateY(-24deg)
+          scale(0.82, 0.9);
+        filter: brightness(0.9);
+      }
+      .choco.open .wrapper:after {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.65) rotate(-8deg);
+      }
+      .choco.open .choco-bar {
+        animation: chocoReveal 0.65s 0.12s both;
+      }
+      @keyframes chocoReveal {
+        from {
+          transform: scale(0.88);
+          filter: brightness(0.65);
+        }
+        to {
+          transform: scale(1);
+          filter: brightness(1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .choco.open .choco-bar {
+          animation: none;
+        }
+      }
+
+      /* Mysterious gift wrapper and magical reveal */
+      .choco-label {
+        font-size: 0.62rem;
+        letter-spacing: 0.15em;
+        color: #b8c9bd;
+      }
+      .wrapper:after {
+        content: "A LITTLE MYSTERY";
+        padding: 9px 10px;
+        letter-spacing: 0.16em;
+        font-size: 7px;
+        background: linear-gradient(135deg, #fff4cf, #d7a24d 48%, #f8e8b8);
+        color: #684019;
+      }
+      .quote {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        max-width: 310px;
+      }
+      .quote.show {
+        max-height: 240px;
+        margin-top: 20px;
+      }
+      .reveal-kicker {
+        font:
+          700 0.58rem ui-monospace,
+          monospace;
+        letter-spacing: 0.18em;
+        color: #b8dfcf;
+      }
+      .reveal-title {
+        font:
+          500 2rem/1.05 Georgia,
+          serif;
+        color: #f4dfaa;
+        letter-spacing: -0.03em;
+      }
+      .reveal-copy {
+        font:
+          italic 1.05rem/1.45 Georgia,
+          serif;
+        color: #f4dfaa;
+      }
+      .reveal-copy.soft {
+        font:
+          0.83rem/1.55 Inter,
+          system-ui,
+          sans-serif;
+        color: #b8cbc4;
+      }
+      .quote small {
+        margin-top: 5px;
+        color: #e8c778;
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+      }
+      .choco.open .wrap-half:first-child {
+        transform: translate(-145%, -13px) rotate(-31deg) rotateY(35deg)
+          scale(0.72, 0.86);
+      }
+      .choco.open .wrap-half:last-child {
+        transform: translate(145%, -11px) rotate(31deg) rotateY(-35deg)
+          scale(0.72, 0.86);
+      }
+      @media (max-width: 600px) {
+        .reveal-title {
+          font-size: 1.8rem;
+        }
+        .reveal-copy {
+          font-size: 1rem;
+        }
+      }
+      .code-whisper {
+        width: max-content;
+        max-width: 100%;
+        margin: 24px auto 0;
+        padding: 8px 12px;
+        border: 1px solid #b8dfcf18;
+        border-radius: 999px;
+        background: #04111655;
+        color: #8da99e;
+        font:
+          0.68rem/1.4 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        letter-spacing: 0.015em;
+        opacity: 0.72;
+      }
+      .code-whisper span {
+        color: #d9c47d;
+        margin-left: 5px;
+      }
+      @media (max-width: 600px) {
+        .code-whisper {
+          font-size: 0.62rem;
+          margin-top: 20px;
+          padding: 7px 10px;
+        }
+      }
+
+      /* Classic Christmas wrapper: deep festive red foil with warm gold details. */
+      .wrapper {
+        inset: 8px 2px;
+        filter: drop-shadow(0 7px 6px #0008);
+        perspective: none;
+      }
+      .wrap-half {
+        background: linear-gradient(
+          112deg,
+          #65151b 0%,
+          #a9232b 12%,
+          #d94a43 25%,
+          #8f1720 42%,
+          #c83237 57%,
+          #74131b 76%,
+          #b92b32 90%,
+          #68151b 100%
+        );
+        box-shadow:
+          inset 0 2px 4px #ffd7a855,
+          inset 0 -5px 8px #39080b99;
+        transition:
+          transform 1s cubic-bezier(0.18, 0.78, 0.18, 1),
+          opacity 0.85s ease,
+          filter 0.85s ease;
+      }
+      .wrap-half:before {
+        background:
+          repeating-linear-gradient(
+            102deg,
+            transparent 0 6px,
+            #ffffff20 7px 8px,
+            transparent 9px 15px
+          ),
+          linear-gradient(
+            125deg,
+            #fff5,
+            transparent 28%,
+            #26060933 53%,
+            #fff3 70%,
+            transparent 86%
+          );
+      }
+      .wrap-half:after {
+        width: 22px;
+        background: repeating-linear-gradient(
+          180deg,
+          #9b6a25 0 2px,
+          #f8df9b 2px 4px,
+          #c28b3b 4px 6px
+        );
+      }
+      .wrap-half:first-child {
+        border-right: 1px dashed #e9c875;
+      }
+      .wrap-half:last-child {
+        border-left: 1px dashed #e9c875;
+      }
+      .wrapper:after {
+        content: "MERRY  •  BRIGHT";
+        padding: 9px 12px;
+        border: 1px solid #8f6429;
+        border-radius: 3px;
+        background: linear-gradient(135deg, #fff0b9, #d6a34e 48%, #f8e8b8);
+        color: #6d421b;
+        box-shadow:
+          0 3px 8px #390d0f99,
+          inset 0 1px #fff9;
+        font:
+          800 7px/1 ui-monospace,
+          monospace;
+        letter-spacing: 0.13em;
+      }
+      .choco.open .wrap-half:first-child {
+        transform: translate(-145%, -13px) rotate(-31deg) scale(0.78, 0.88);
+        filter: brightness(0.9);
+      }
+      .choco.open .wrap-half:last-child {
+        transform: translate(145%, -11px) rotate(31deg) scale(0.78, 0.88);
+        filter: brightness(0.9);
+      }
+      /* Christmas gift-paper wrapper: festive green, red ribbons and gold snowflake-like motifs. */
+      .wrapper {
+        inset: 8px 2px;
+        filter: drop-shadow(0 7px 6px #0008);
+      }
+      .wrap-half {
+        background-color: #14513b;
+        background-image:
+          radial-gradient(
+            circle at 12px 12px,
+            #f4d98a 0 1.5px,
+            transparent 2px
+          ),
+          radial-gradient(
+            circle at 24px 24px,
+            #f4d98a 0 1.5px,
+            transparent 2px
+          ),
+          repeating-linear-gradient(
+            135deg,
+            transparent 0 17px,
+            #a9232b 18px 25px,
+            transparent 26px 43px
+          ),
+          linear-gradient(110deg, #0d3d2c, #1c6849 45%, #0d3d2c);
+        background-size:
+          32px 32px,
+          32px 32px,
+          auto,
+          auto;
+        box-shadow:
+          inset 0 2px 5px #fff8,
+          inset 0 -6px 9px #05271999;
+        border-color: #e8c778;
+      }
+      .wrap-half:before {
+        background:
+          repeating-linear-gradient(
+            102deg,
+            transparent 0 7px,
+            #ffffff24 8px 9px,
+            transparent 10px 16px
+          ),
+          linear-gradient(
+            125deg,
+            #fff6,
+            transparent 28%,
+            #061d1533 53%,
+            #fff4 70%,
+            transparent 86%
+          );
+      }
+      .wrap-half:after {
+        background: repeating-linear-gradient(
+          180deg,
+          #946321 0 2px,
+          #f8df9b 2px 4px,
+          #c28b3b 4px 6px
+        );
+      }
+      .wrap-half:first-child {
+        border-right: 1px dashed #f4d98a;
+      }
+      .wrap-half:last-child {
+        border-left: 1px dashed #f4d98a;
+      }
+      .wrapper:after {
+        content: "MERRY  CHRISTMAS";
+        padding: 9px 11px;
+        border: 1px solid #a87932;
+        border-radius: 4px;
+        background: linear-gradient(135deg, #fff2c5, #e0b65d 48%, #fff0b9);
+        color: #17432f;
+        box-shadow:
+          0 3px 8px #09251999,
+          inset 0 1px #fff;
+        font:
+          800 7px/1 ui-monospace,
+          monospace;
+        letter-spacing: 0.12em;
+      }
+
+      /* Interactive Christmas gift boxes */
+      .choco-wrap {
+        display: none !important;
+      }
+      .gift-area {
+        margin: 22px auto 0;
+        max-width: 360px;
+      }
+      .gift-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        justify-items: center;
+        min-height: 116px;
+      }
+      .gift-item {
+        display: none;
+      }
+      .gift-item.active {
+        display: block;
+        animation: giftArrive 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes giftArrive {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.88);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .gift-item {
+        width: 100%;
+        min-width: 0;
+        text-align: center;
+      }
+      .gift-box {
+        position: relative;
+        display: block;
+        width: 112px;
+        height: 100px;
+        margin: 0 auto;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        touch-action: manipulation;
+        filter: drop-shadow(0 9px 8px #0005);
+        transition: transform 0.2s ease;
+      }
+      .gift-box:active {
+        transform: scale(0.96);
+      }
+      .gift-box:not(.opened) {
+        animation: giftTease 2.8s ease-in-out infinite;
+        animation-delay: 0.8s;
+      }
+      @keyframes giftTease {
+        0%,
+        78%,
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+        82% {
+          transform: translateY(-5px) rotate(-4deg);
+        }
+        86% {
+          transform: translateY(0) rotate(4deg);
+        }
+        90% {
+          transform: translateY(-3px) rotate(-2deg);
+        }
+        94% {
+          transform: translateY(0) rotate(0);
+        }
+      }
+      .gift-item.active .gift-box:before {
+        content: "";
+        position: absolute;
+        inset: -13px;
+        border-radius: 18px;
+        background: radial-gradient(
+          ellipse,
+          rgba(246, 207, 117, 0.22),
+          transparent 68%
+        );
+        z-index: -1;
+        animation: giftGlow 2s ease-in-out infinite;
+      }
+      @keyframes giftGlow {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(0.9);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+      }
+      .gift-burst {
+        position: absolute;
+        left: 50%;
+        top: 38%;
+        pointer-events: none;
+        z-index: 8;
+        font-size: 17px;
+        animation: burst 0.85s ease-out forwards;
+      }
+      @keyframes burst {
+        from {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(0.5);
+        }
+        to {
+          opacity: 0;
+          transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+            scale(1.35);
+        }
+      }
+      .gift-body {
+        position: absolute;
+        left: 13px;
+        right: 13px;
+        bottom: 7px;
+        height: 57px;
+        border: 1px solid #e8c778;
+        border-radius: 5px;
+        background: linear-gradient(135deg, #176342, #0c3e2b 65%, #1b704c);
+        box-shadow: inset 0 2px 5px #fff3;
+      }
+      .gift-lid {
+        position: absolute;
+        z-index: 2;
+        left: 7px;
+        right: 7px;
+        bottom: 59px;
+        height: 19px;
+        border: 1px solid #f0d58d;
+        border-radius: 5px;
+        background: linear-gradient(135deg, #258057, #0e4a32 65%, #2c865e);
+        transform-origin: 15% 100%;
+        transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .gift-ribbon-v {
+        position: absolute;
+        z-index: 3;
+        left: 50%;
+        bottom: 7px;
+        width: 15px;
+        height: 71px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, #d7a84d, #fff0b1 48%, #c58a35);
+        border-left: 1px solid #f7df9b;
+        border-right: 1px solid #986526;
+      }
+      .gift-ribbon-h {
+        position: absolute;
+        z-index: 4;
+        left: 13px;
+        right: 13px;
+        bottom: 32px;
+        height: 12px;
+        background: linear-gradient(#f7df9b, #c28a36);
+        border-top: 1px solid #fff1c0;
+        border-bottom: 1px solid #986526;
+      }
+      .gift-bow {
+        position: absolute;
+        z-index: 5;
+        top: 2px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #f3d68a;
+        font-size: 25px;
+        text-shadow: 0 2px 5px #0008;
+      }
+      .gift-red .gift-body,
+      .gift-red .gift-lid {
+        background: linear-gradient(135deg, #b72c35, #74151e 70%, #d34a4b);
+      }
+      .gift-gold .gift-body,
+      .gift-gold .gift-lid {
+        background: linear-gradient(135deg, #d6a64e, #916020 70%, #e4c477);
+      }
+      .gift-blue .gift-body,
+      .gift-blue .gift-lid {
+        background: linear-gradient(135deg, #326b83, #173d57 70%, #438ba0);
+      }
+      .gift-plum .gift-body,
+      .gift-plum .gift-lid {
+        background: linear-gradient(135deg, #75466e, #402744 70%, #94608a);
+      }
+      .gift-box.opened .gift-lid {
+        transform: translate(13px, -25px) rotate(17deg);
+      }
+      .gift-box.opened .gift-bow {
+        transform: translate(-50%, -19px) rotate(20deg);
+        transition: transform 0.5s ease;
+      }
+      .gift-quote {
+        min-height: 0;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        margin: 0 auto;
+        color: var(--cream);
+        font:
+          italic 0.94rem/1.4 Georgia,
+          serif;
+        transition:
+          max-height 0.5s ease,
+          opacity 0.35s ease,
+          margin 0.35s ease;
+        max-width: 165px;
+      }
+      .gift-quote.show {
+        max-height: 130px;
+        opacity: 1;
+        margin-top: 12px;
+        animation: quotePop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes quotePop {
+        from {
+          transform: translateY(10px) scale(0.92);
+          filter: blur(3px);
+        }
+        to {
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+      .gift-box:focus-visible {
+        outline: 2px solid var(--cream);
+        outline-offset: 5px;
+        border-radius: 8px;
+      }
+      @media (max-width: 380px) {
+        .gift-grid {
+          gap: 16px 7px;
+        }
+        .gift-box {
+          transform: scale(0.92);
+        }
+        .gift-quote {
+          font-size: 0.86rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gift-box,
+        .gift-lid,
+        .gift-quote {
+          transition: none !important;
+        }
+      }
+
+      /* Professional candidate application landing page */
+      .application-page {
+        text-align: left;
+        padding: 0 !important;
+      }
+      .portal-head {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 0 0 23px;
+        border-bottom: 1px solid var(--line);
+      }
+      .company-mark {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #d7bd7b88;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #183d39, #0b2429);
+        color: #f1d58e;
+        font:
+          700 1.25rem Georgia,
+          serif;
+        position: relative;
+      }
+      .company-mark span {
+        position: absolute;
+        right: 5px;
+        top: 3px;
+        font: 0.55rem sans-serif;
+        color: #f5d887;
+      }
+      .company-name {
+        font:
+          800 0.75rem/1.15 Inter,
+          system-ui,
+          sans-serif;
+        letter-spacing: 0.12em;
+        color: #edf3ef;
+      }
+      .company-name > span {
+        color: #e8c778;
+      }
+      .company-name small {
+        display: block;
+        margin-top: 4px;
+        color: #8fa9a0;
+        font-size: 0.53rem;
+        letter-spacing: 0.2em;
+      }
+      .portal-tag {
+        margin-left: auto;
+        padding: 6px 8px;
+        border: 1px solid #b8dfcf26;
+        border-radius: 5px;
+        color: #a9c8bc;
+        font:
+          600 0.52rem ui-monospace,
+          monospace;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      .application-heading {
+        padding: 26px 0 19px;
+      }
+      .application-heading .eyebrow {
+        margin: 0;
+        color: #a8cbbd;
+        font-size: 0.62rem;
+      }
+      .application-heading h1 {
+        margin: 10px 0 5px;
+        color: #f3f0e6;
+        font:
+          650 clamp(2rem, 8vw, 2.65rem)/1.05 Inter,
+          system-ui,
+          sans-serif;
+        letter-spacing: -0.055em;
+      }
+      .role-subtitle {
+        margin: 0;
+        color: #9db4ad;
+        font-size: 0.88rem;
+      }
+      .role-card {
+        padding: 18px 17px 15px;
+        border: 1px solid #c4d9ce20;
+        border-radius: 14px;
+        background: linear-gradient(145deg, #102b30, #0a2026);
+        box-shadow: inset 0 1px #ffffff08;
+      }
+      .role-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--line);
+        color: #9bb4ad;
+        font:
+          650 0.57rem ui-monospace,
+          monospace;
+        letter-spacing: 0.09em;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 4px;
+        background: #b8dfcf12;
+        color: #bde3d1;
+        font-size: 0.52rem;
+        white-space: nowrap;
+      }
+      .status-pill i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #8bd4a8;
+        box-shadow: 0 0 8px #8bd4a8;
+      }
+      .role-detail {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px 0 0;
+      }
+      .detail-icon {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 7px;
+        background: #d9c47d12;
+        color: #e4c879;
+        font-size: 1rem;
+      }
+      .role-detail small {
+        display: block;
+        margin-bottom: 3px;
+        color: #819c93;
+        font:
+          0.53rem ui-monospace,
+          monospace;
+        letter-spacing: 0.1em;
+      }
+      .role-detail strong {
+        color: #e5eee8;
+        font-size: 0.79rem;
+        font-weight: 550;
+      }
+      .progress-track {
+        height: 4px;
+        margin-top: 18px;
+        border-radius: 9px;
+        background: #ffffff12;
+        overflow: hidden;
+      }
+      .progress-track span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 9px;
+        background: linear-gradient(90deg, #8abda5, #e6ca80);
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin: 7px 0 0;
+        color: #8fa89f;
+        font-size: 0.64rem;
+      }
+      .progress-label strong {
+        color: #c9e3d4;
+        font-weight: 600;
+      }
+      .portal-note {
+        margin: 19px 0 13px;
+        color: #a9beb5;
+        font-size: 0.79rem;
+        line-height: 1.55;
+      }
+      .apply-btn {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        padding: 14px 18px;
+        background: linear-gradient(135deg, #e8d39a, #c9a95e);
+        box-shadow: 0 8px 22px #0002;
+        font-size: 0.88rem;
+      }
+      .apply-btn span {
+        font-size: 1.1rem;
+      }
+      .portal-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 13px;
+        border-top: 1px solid var(--line);
+        color: #708b82;
+        font-size: 0.55rem;
+      }
+      .portal-footer span:last-child {
+        text-align: right;
+      }
+      @media (max-width: 390px) {
+        .portal-head {
+          gap: 8px;
+        }
+        .portal-tag {
+          font-size: 0.47rem;
+          padding: 5px;
+        }
+        .role-card {
+          padding: 15px 13px;
+        }
+        .portal-footer {
+          font-size: 0.5rem;
+        }
+      }
+
+      .card-box {
+        padding: 26px 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #0a2026;
+        text-align: center;
+        animation: rise 0.6s both;
+      }
+      .card-box h2 {
+        margin: 12px 0;
+        color: var(--cream);
+        font:
+          500 1.7rem/1.25 Georgia,
+          serif;
+      }
+      .card-box p {
+        color: #b8cbc4;
+        font-size: 0.92rem;
+        line-height: 1.7;
+      }
+      .card-box .btn {
+        margin-top: 8px;
+      }
+      .field {
+        display: block;
+        margin: 0 0 14px;
+        color: #a9c7bb;
+        font-size: 0.8rem;
+        text-align: left;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        margin-top: 6px;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #c4d9ce33;
+        background: #041116;
+        color: var(--ink);
+        font-size: 16px;
+      }
+      #quotesStage .gift-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <main>
+      <div class="panel">
+        <section id="job">
+          <p class="eyebrow">Northstar AI · We’re hiring</p>
+          <h1>AI Engineer</h1>
+          <p class="sub">
+            Full-time · Hyderabad / Flexible<br />No experience in unwrapping
+            gifts required.
+          </p>
+          <form id="form">
+            <label class="field"
+              >Your name<input
+                id="name"
+                required
+                maxlength="30"
+                autocomplete="off"
+            /></label>
+            <label class="field"
+              >Why should we hire you?
+              <select required>
+                <option value="">Choose wisely</option>
+                <option>I can fix bugs by staring at them</option>
+                <option>I ask ChatGPT very politely</option>
+                <option>I’m here for the snacks</option>
+              </select>
+            </label>
+            <button class="btn apply-btn" type="submit">Apply now →</button>
+          </form>
+          <p class="hint" id="processing" aria-live="polite"></p>
+        </section>
+        <section id="intro" class="application-page hidden">
+          <div class="portal-head">
+            <div class="company-mark" aria-hidden="true">N<span>✦</span></div>
+            <div class="company-name">
+              NORTHSTAR <span>AI</span><small>CAREERS</small>
+            </div>
+            <span class="portal-tag">CANDIDATE PORTAL</span>
+          </div>
+          <div class="application-heading">
+            <p class="eyebrow">APPLICATION DASHBOARD</p>
+            <h1>AI Engineer</h1>
+            <p class="role-subtitle">Full-time · Engineering</p>
+          </div>
+          <div class="role-card">
+            <div class="role-card-top">
+              <span>YOUR APPLICATION</span
+              ><span class="status-pill"><i></i> UPDATE AVAILABLE</span>
+            </div>
+            <div class="role-detail">
+              <span class="detail-icon">⌖</span>
+              <div>
+                <small>WORK LOCATION</small
+                ><strong>Hyderabad / Flexible</strong>
+              </div>
+            </div>
+            <div class="role-detail">
+              <span class="detail-icon">◷</span>
+              <div>
+                <small>EMPLOYMENT TYPE</small><strong>Full-time</strong>
+              </div>
+            </div>
+            <div class="role-detail">
+              <span class="detail-icon">▤</span>
+              <div>
+                <small>APPLICATION REFERENCE</small
+                ><strong>NSAI-26-1842</strong>
+              </div>
+            </div>
+            <div class="progress-track"><span></span></div>
+            <p class="progress-label">
+              Application review <strong>Complete</strong>
+            </p>
+          </div>
+          <p class="portal-note">
+            There’s an update on your application. Review it below.
+          </p>
+          <button class="btn apply-btn" id="apply">
+            View application update&nbsp; <span>→</span>
+          </button>
+          <div class="portal-footer">
+            <span>Northstar AI Careers</span
+            ><span>Candidate support&nbsp; · &nbsp;Privacy</span>
+          </div>
+        </section>
+        <section id="offer" class="hidden" aria-live="polite">
+          <div class="card-box">
+            <p class="eyebrow">Northstar AI · Offer letter</p>
+            <h2>
+              Congratulations<span id="who"></span>, you’ve been selected! 🎉
+            </h2>
+            <div id="twist" class="hidden">
+              <p>
+                Role: <strong>Chief Chocolate Unwrapper</strong><br />Salary: 1
+                chocolate<br />Negotiable: absolutely not
+              </p>
+              <button class="btn" id="accept" type="button">
+                Accept offer 🍫
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="surprise" class="hidden" aria-live="polite">
+          <div class="status">
+            <span class="dot"></span> Application status: accepted
+          </div>
+          <div class="sparkles" aria-hidden="true">✧　·　✦　·　✧</div>
+          <h2 class="greeting">Merry<br />Christmas!</h2>
+          <div class="tree" aria-hidden="true">🎄</div>
+          <div class="gift-area">
+            <p class="choco-label" id="giftPrompt">
+              A little treat for you… tap to unwrap 🍫
+            </p>
+            <div
+              id="chocolateStage"
+              class="gift-grid"
+              aria-label="Christmas chocolate"
+            >
+              <button
+                id="chocolate"
+                type="button"
+                class="choco"
+                aria-label="Unwrap the chocolate"
+              >
+                <span class="choco-bar" aria-hidden="true"
+                  ><span></span><span></span><span></span><span></span
+                  ><span></span><span></span
+                ></span>
+                <span class="wrapper" aria-hidden="true"
+                  ><span class="wrap-half"></span><span class="wrap-half"></span
+                ></span>
+              </button>
+            </div>
+            <div id="teaseStage" class="hidden" style="text-align: center">
+              <p class="choco-label">Greed detected. HR has been informed 😂</p>
+              <button class="btn" id="revealGifts" type="button">
+                Worth it, give me gifts 🎁
+              </button>
+            </div>
+            <div id="quotesStage" class="hidden">
+              <div class="gift-grid" aria-label="A mystery Christmas gift">
+                <div class="gift-item">
+                  <button
+                    class="gift-box"
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Open gift one"
+                  >
+                    <span class="gift-lid"></span><span class="gift-body"></span
+                    ><span class="gift-ribbon-v"></span
+                    ><span class="gift-ribbon-h"></span
+                    ><span class="gift-bow">✦</span>
+                  </button>
+                  <p class="gift-quote" aria-live="polite"></p>
+                </div>
+                <div class="gift-item">
+                  <button
+                    class="gift-box gift-red"
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Open gift two"
+                  >
+                    <span class="gift-lid"></span><span class="gift-body"></span
+                    ><span class="gift-ribbon-v"></span
+                    ><span class="gift-ribbon-h"></span
+                    ><span class="gift-bow">✦</span>
+                  </button>
+                  <p class="gift-quote" aria-live="polite"></p>
+                </div>
+                <div class="gift-item">
+                  <button
+                    class="gift-box gift-blue"
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Open gift three"
+                  >
+                    <span class="gift-lid"></span><span class="gift-body"></span
+                    ><span class="gift-ribbon-v"></span
+                    ><span class="gift-ribbon-h"></span
+                    ><span class="gift-bow">✦</span>
+                  </button>
+                  <p class="gift-quote" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="ending" class="card-box hidden" aria-live="polite">
+            <p class="eyebrow">HR feedback</p>
+            <p>
+              Opened 3 gifts in record time.<br />Strong candidate.<br /><strong
+                >Rejected for greed.</strong
+              >
+              😂
+            </p>
+            <p>Merry Christmas! 🎄</p>
+            <button class="btn" type="button" onclick="location.reload()">
+              Reapply 🔁
+            </button>
+          </div>
+          <div class="signature">// WISHING YOU A JOYFUL CHRISTMAS</div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.getElementById("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        document.getElementById("who").textContent = name ? ", " + name : "";
+        e.target.querySelector("button").disabled = true;
+        const lines = [
+          "Reviewing resume…",
+          "Verifying “proficient in Excel”…",
+          "Consulting Santa…",
+        ];
+        const out = document.getElementById("processing");
+        lines.forEach((t, i) =>
+          setTimeout(() => (out.textContent = t), i * 900),
+        );
+        setTimeout(() => {
+          document.getElementById("job").classList.add("hidden");
+          document.getElementById("intro").classList.remove("hidden");
+        }, lines.length * 900);
+      });
+      const snow = document.getElementById("snow");
+      for (let n = 0; n < 34; n++) {
+        const f = document.createElement("span");
+        f.className = "flake";
+        f.textContent = n % 4 === 0 ? "✧" : "❄";
+        f.style.left = Math.random() * 100 + "%";
+        f.style.fontSize = 8 + Math.random() * 10 + "px";
+        f.style.animationDuration = 8 + Math.random() * 13 + "s";
+        f.style.animationDelay = -Math.random() * 18 + "s";
+        f.style.opacity = (0.2 + Math.random() * 0.5).toFixed(2);
+        snow.appendChild(f);
+      }
+      document.getElementById("apply").addEventListener("click", () => {
+        document.getElementById("intro").classList.add("hidden");
+        document.getElementById("offer").classList.remove("hidden");
+        setTimeout(
+          () => document.getElementById("twist").classList.remove("hidden"),
+          1800,
+        );
+      });
+      document.getElementById("accept").addEventListener("click", () => {
+        document.getElementById("offer").classList.add("hidden");
+        document.getElementById("surprise").classList.remove("hidden");
+        document.title = "Merry Christmas!";
+      });
+      const giftItems = [...document.querySelectorAll(".gift-item")];
+      const giftPrompt = document.getElementById("giftPrompt");
+      const chocolateStage = document.getElementById("chocolateStage");
+      const teaseStage = document.getElementById("teaseStage");
+      const quotesStage = document.getElementById("quotesStage");
+      const quotes = [
+        "You have a hidden talent. Keep it hidden 🤫🎁",
+        "Don’t give up on your dreams. Keep sleeping 😴🎄",
+        "You’re not lazy. You’re highly motivated to do nothing 🫠🎄",
+      ];
+      let opened = 0;
+
+      document.getElementById("chocolate").addEventListener("click", () => {
+        const chocolate = document.getElementById("chocolate");
+        if (chocolate.classList.contains("open")) return;
+        chocolate.classList.add("open");
+        chocolate.setAttribute("aria-label", "Chocolate unwrapped");
+        giftPrompt.textContent = "";
+        setTimeout(() => {
+          teaseStage.classList.remove("hidden");
+        }, 1050);
+      });
+      document.getElementById("revealGifts").addEventListener("click", () => {
+        chocolateStage.classList.add("hidden");
+        teaseStage.classList.add("hidden");
+        quotesStage.classList.remove("hidden");
+        giftPrompt.textContent = "Pick a box, any box 👀";
+        giftItems.forEach((item) => item.classList.add("active"));
+      });
+      giftItems.forEach((item) => {
+        const box = item.querySelector(".gift-box");
+        const quote = item.querySelector(".gift-quote");
+        box.addEventListener("click", () => {
+          if (box.classList.contains("opened")) return;
+          box.classList.add("opened");
+          quote.textContent = quotes[opened];
+          quote.classList.add("show");
+          const burstMarks = ["✦", "✨", "❄", "★", "🎊", "✧"];
+          burstMarks.forEach((mark, i) => {
+            const bit = document.createElement("span");
+            bit.className = "gift-burst";
+            bit.textContent = mark;
+            bit.style.setProperty(
+              "--dx",
+              `${Math.cos((i * Math.PI) / 3) * 78}px`,
+            );
+            bit.style.setProperty(
+              "--dy",
+              `${Math.sin((i * Math.PI) / 3) * 62}px`,
+            );
+            item.appendChild(bit);
+            setTimeout(() => bit.remove(), 900);
+          });
+          box.setAttribute("aria-expanded", "true");
+          box.setAttribute("aria-label", "Gift opened");
+          opened++;
+          if (opened === giftItems.length)
+            setTimeout(
+              () =>
+                document.getElementById("ending").classList.remove("hidden"),
+              600,
+            );
+        });
+      });
+    </script>
+  </body>
+</html>
