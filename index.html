@@ -2215,7 +2215,7 @@
               </button>
             </div>
             <div id="teaseStage" class="hidden" style="text-align: center">
-              <p class="choco-label">Greed detected. HR has been informed 😂</p>
+              <p class="choco-label">Greed detected. HR has been informed 😅</p>
               <button class="btn" id="revealGifts" type="button">
                 Worth it, give me gifts 🎁
               </button>
@@ -2273,12 +2273,10 @@
               Opened 3 gifts in record time.<br />Strong candidate.<br /><strong
                 >Rejected for greed.</strong
               >
-              😂
+              😅
             </p>
             <p>Merry Christmas! 🎄</p>
-            <button class="btn" type="button" onclick="location.reload()">
-              Reapply 🔁
-            </button>
+            <button class="btn" id="reapply" type="button">Reapply 🔁</button>
           </div>
           <div class="signature">// WISHING YOU A JOYFUL CHRISTMAS</div>
         </section>
@@ -2392,6 +2390,13 @@
               600,
             );
         });
+      });
+      document.getElementById("reapply").addEventListener("click", () => {
+        document.getElementById("ending").innerHTML = `
+          <p class="eyebrow">HR final decision</p>
+          <h2>Application rejected again 😅</h2>
+          <p>Reason: you already ate the chocolate.</p>
+          <p>Merry Christmas! 🎄</p>`;
       });
     </script>
   </body>
